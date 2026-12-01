@@ -161,6 +161,66 @@ body:has(.adventure-home) .page {
 .provider-mark-ms { color: #475675; background: #e8f4f6; }
 .flash { padding: 0.85rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
 .flash-error { border-color: #edbcbc; color: var(--danger); background: #fff3f1; }
+
+.transactionWindow {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  padding-top: 100px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgb(0,0,0);
+  background-color: rgba(0,0,0,0.4);
+}
+
+.transactionContent {
+  background-color: #fefefe;
+  align-items: center;
+  margin: auto;
+  padding: 20px;
+  border: 1px solid #888;
+  border-radius: 10px;
+  width: 55%;
+}
+
+.close {
+  color: #aaaaaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.transactionOptions {
+  display: flex;
+  flex-direction: row;
+  gap: 5rem;
+  margin-top: 1.5rem;
+}
+
+.purchasePack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border: 1px solid #000000;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.pointPurchase {
+  cursor: pointer;
+}
+
 .adventure-home {
   display: flex;
   flex-direction: column;
