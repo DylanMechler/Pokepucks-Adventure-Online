@@ -2,7 +2,6 @@
   <a class="brand" href="/">2304</a>
   <nav>
     <% if (typeof currentUser !== 'undefined' && currentUser) { %>
-      <button id="transactionButton">Digipog Transaction</button>
       <a href="/account">Profile</a>
       <a href="/teacher">Teacher</a>
       <form class="inline" method="post" action="/auth/logout">
