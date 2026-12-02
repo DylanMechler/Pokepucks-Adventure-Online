@@ -1,22 +1,31 @@
 // Modal Control for Digipog Transaction Window
-var transactionWindow = document.getElementById("transactionWindow");
+const transactionWindow = document.getElementById("transactionWindow");
 
-var transactionButton = document.getElementById("transactionButton");
+const transactionButton = document.getElementById("transactionButton");
 
-var closeTransactionWindow = document.getElementById("closeTransactionWindow");
+const closeTransactionWindow = document.getElementById("closeTransactionWindow");
 
 transactionButton.onclick = function() {
     transactionWindow.style.display = "block";
+    transactionWindow.style.zIndex = "1000"; // Ensure the modal is on top
 }
 
 closeTransactionWindow.onclick = function() {
     transactionWindow.style.display = "none";
+    transactionWindow.style.zIndex = "1"; // Reset z-index when closing
 }
 
 window.onclick = function(event) {
     if (event.target == transactionWindow) {
         transactionWindow.style.display = "none";
+        transactionWindow.style.zIndex = "1"; // Reset z-index when closing
     }
 }
 
-// Handle Digipog Transaction
+// Handle Transactions
+const miniPurchaseButton = document.getElementById("miniPurchase");
+const smallPurchaseButton = document.getElementById("smallPurchase");
+const mediumPurchaseButton = document.getElementById("mediumPurchase");
+const largePurchaseButton = document.getElementById("largePurchase");
+const megaPurchaseButton = document.getElementById("megaPurchase");
+
