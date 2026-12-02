@@ -162,6 +162,10 @@ body:has(.adventure-home) .page {
 .flash { padding: 0.85rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
 .flash-error { border-color: #edbcbc; color: var(--danger); background: #fff3f1; }
 
+#transactionButton {
+  cursor: pointer;
+}
+
 .transactionWindow {
   display: none;
   position: fixed;
