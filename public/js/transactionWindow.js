@@ -1,3 +1,6 @@
+//Socket.io connection for real-time updates
+const socket = io();
+
 // Modal Control for Digipog Transaction Window
 const transactionWindow = document.getElementById("transactionWindow");
 
@@ -22,44 +25,92 @@ window.onclick = function(event) {
     }
 }
 
-// Handle Transactions
+// Handle Digipog Transactions
 const purchaseButtons = document.querySelectorAll(".pointPurchase");
-var purchaseCost = 0;
-var points = 0;
 
 purchaseButtons.forEach(button => {
     button.onclick = function() {
         const purchaseType = this.getAttribute("data-purchaseType");
+        let purchasePack = "";
         // Handle the purchase logic based on the purchaseType
         console.log(`Purchase type selected: ${purchaseType}`);
         switch (purchaseType) {
+            // Mini Purchase-----------------------------------------------------------------------------------------------------------------------
             case "miniPurchase":
-                console.log("Mini Purchase logic goes here.");
-                purchaseCost = 5; // Example cost for mini purchase
-                points = 25; // Example points for mini purchase
+                purchasePack = "mini";
+                pin = retrievePin(); // Call the function to retrieve the PIN
+                pin = processPin(pin); // Process the PIN and check for validity
+                if (pin !== null) {
+                    socket.emit("userPurchase", purchasePack, pin); // Emit the event with the valid PIN
+                }
                 break;
+            // Small Purchase----------------------------------------------------------------------------------------------------------------------
             case "smallPurchase":
-                console.log("Small Purchase logic goes here.");
-                purchaseCost = 10; // Example cost for small purchase
-                points = 50; // Example points for small purchase
+                purchasePack = "small";
+                pin = retrievePin(); // Call the function to retrieve the PIN
+                pin = processPin(pin); // Process the PIN and check for validity
+                if (pin !== null) {
+                    socket.emit("userPurchase", purchasePack, pin); // Emit the event with the valid PIN
+                }
                 break;
+            // Medium Purchase---------------------------------------------------------------------------------------------------------------------
             case "mediumPurchase":
-                console.log("Medium Purchase logic goes here.");
-                purchaseCost = 20; // Example cost for medium purchase
-                points = 100; // Example points for medium purchase
+                purchasePack = "medium";
+                pin = retrievePin(); // Call the function to retrieve the PIN
+                pin = processPin(pin); // Process the PIN and check for validity
+                if (pin !== null) {
+                    socket.emit("userPurchase", purchasePack, pin); // Emit the event with the valid PIN
+                }
                 break;
+            // Large Purchase----------------------------------------------------------------------------------------------------------------------
             case "largePurchase":
-                console.log("Large Purchase logic goes here.");
-                purchaseCost = 50; // Example cost for large purchase
-                points = 500; // Example points for large purchase
+                purchasePack = "large";
+                pin = retrievePin(); // Call the function to retrieve the PIN
+                pin = processPin(pin); // Process the PIN and check for validity
+                if (pin !== null) {
+                    socket.emit("userPurchase", purchasePack, pin); // Emit the event with the valid PIN
+                }
                 break;
+            // Mega Purchase-----------------------------------------------------------------------------------------------------------------------
             case "megaPurchase":
-                console.log("Mega Purchase logic goes here.");
-                purchaseCost = 100; // Example cost for mega purchase
-                points = 1000; // Example points for mega purchase
+                purchasePack = "mega";
+                pin = retrievePin(); // Call the function to retrieve the PIN
+                pin = processPin(pin); // Process the PIN and check for validity
+                if (pin !== null) {
+                    socket.emit("userPurchase", purchasePack, pin); // Emit the event with the valid PIN
+                }
                 break;
             default:
                 console.log("Unknown purchase type.");
+                break;
         }
     }
 });
+
+function retrievePin() {
+    let pin = prompt("Please enter your PIN to confirm the transaction:");
+    if (pin === null) {
+        console.log("Transaction cancelled by user.");
+        return "cancelled"; // Return an invalid value to indicate cancellation
+    }
+    pin = pin.trim(); // Trim whitespace from the input
+    if (pin === "") {
+        console.log("No PIN entered.");
+        return "invalid"; // Return an invalid value to indicate empty input
+    }
+    console.log(`User entered PIN: ${pin}`); // Log the entered PIN for debugging
+    pin = Number(pin); // Convert the input to a number
+    return Number.isInteger(pin) ? pin : "invalid"; // Return the PIN if it's a valid integer, otherwise return "invalid"
+}
+
+function processPin(pin) {
+    if (pin !== "invalid" && pin !== "cancelled") {
+        return pin; // Return the valid PIN for further processing
+    } else if (pin === "invalid") {
+        console.log("Invalid PIN entered.");
+        alert("Invalid PIN entered. PIN must only contain numbers.");
+        return null; // Exit the function if the PIN is invalid
+    } else if (pin === "cancelled") {
+        return null; // Exit the function if the transaction is cancelled
+    }
+}
