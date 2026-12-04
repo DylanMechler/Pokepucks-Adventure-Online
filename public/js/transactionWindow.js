@@ -1,6 +1,3 @@
-//Socket.io connection for real-time updates
-const socket = io();
-
 // Modal Control for Digipog Transaction Window
 const transactionWindow = document.getElementById("transactionWindow");
 
@@ -41,7 +38,7 @@ purchaseButtons.forEach(button => {
                 pin = retrievePin(); // Call the function to retrieve the PIN
                 pin = processPin(pin); // Process the PIN and check for validity
                 if (pin !== null) {
-                    socket.emit("userPurchase", purchasePack, pin); // Emit the event with the valid PIN
+                    // Logic to handle purchase goes here
                 }
                 break;
             // Small Purchase----------------------------------------------------------------------------------------------------------------------
@@ -50,7 +47,7 @@ purchaseButtons.forEach(button => {
                 pin = retrievePin(); // Call the function to retrieve the PIN
                 pin = processPin(pin); // Process the PIN and check for validity
                 if (pin !== null) {
-                    socket.emit("userPurchase", purchasePack, pin); // Emit the event with the valid PIN
+                    // Logic to handle purchase goes here
                 }
                 break;
             // Medium Purchase---------------------------------------------------------------------------------------------------------------------
@@ -59,7 +56,7 @@ purchaseButtons.forEach(button => {
                 pin = retrievePin(); // Call the function to retrieve the PIN
                 pin = processPin(pin); // Process the PIN and check for validity
                 if (pin !== null) {
-                    socket.emit("userPurchase", purchasePack, pin); // Emit the event with the valid PIN
+                    // Logic to handle purchase goes here
                 }
                 break;
             // Large Purchase----------------------------------------------------------------------------------------------------------------------
@@ -68,7 +65,7 @@ purchaseButtons.forEach(button => {
                 pin = retrievePin(); // Call the function to retrieve the PIN
                 pin = processPin(pin); // Process the PIN and check for validity
                 if (pin !== null) {
-                    socket.emit("userPurchase", purchasePack, pin); // Emit the event with the valid PIN
+                    // Logic to handle purchase goes here
                 }
                 break;
             // Mega Purchase-----------------------------------------------------------------------------------------------------------------------
@@ -77,7 +74,7 @@ purchaseButtons.forEach(button => {
                 pin = retrievePin(); // Call the function to retrieve the PIN
                 pin = processPin(pin); // Process the PIN and check for validity
                 if (pin !== null) {
-                    socket.emit("userPurchase", purchasePack, pin); // Emit the event with the valid PIN
+                    // Logic to handle purchase goes here
                 }
                 break;
             default:

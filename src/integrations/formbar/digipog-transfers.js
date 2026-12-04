@@ -39,7 +39,7 @@ socket.on("connect", () => {
                 console.log("Unknown purchase type.");
                 break;
         }
-        data = {
+        let data = {
             from: "USER_ID", // Replace with actual user ID
             to: "POG_POOL_ID", // Replace with actual pog pool ID
             amount: purchaseCost,
