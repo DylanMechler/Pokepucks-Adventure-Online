@@ -1,3 +1,5 @@
+socket = io();
+
 // Modal Control for Digipog Transaction Window
 const transactionWindow = document.getElementById("transactionWindow");
 
