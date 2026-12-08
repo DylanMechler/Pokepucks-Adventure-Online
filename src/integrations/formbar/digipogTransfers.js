@@ -1,7 +1,8 @@
 FORMBAR_API_KEY = process.env.FORMBAR_API_KEY; // Ensure this is set in your environment variables
 FORMBAR_POOL_ID = process.env.FORMBAR_POOL_ID; // Ensure this is set in your environment variables
 const io = require("socket.io-client");
-const socket = io("https://formbar.yorktechapps.com", {
+const socket = io();
+const formbar = io("https://formbar.yorktechapps.com", {
     extraHeaders: {
         api: process.env.FORMBAR_API_KEY
     }
