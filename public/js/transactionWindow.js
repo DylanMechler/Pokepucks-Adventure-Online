@@ -40,7 +40,8 @@ purchaseButtons.forEach(button => {
                 pin = retrievePin(); // Call the function to retrieve the PIN
                 pin = processPin(pin); // Process the PIN and check for validity
                 if (pin !== null) {
-                    socket.emit("transferDigipogs", purchasePack, pin); // Emit the event with the purchasePack and valid PIN
+                    console.log("Mini Emit");
+                    socket.emit("digipogTransaction", purchasePack, pin); // Emit the event with the purchasePack and valid PIN
                 }
                 break;
             // Small Purchase----------------------------------------------------------------------------------------------------------------------
@@ -49,7 +50,8 @@ purchaseButtons.forEach(button => {
                 pin = retrievePin(); // Call the function to retrieve the PIN
                 pin = processPin(pin); // Process the PIN and check for validity
                 if (pin !== null) {
-                    socket.emit("transferDigipogs", purchasePack, pin); // Emit the event with the purchasePack and valid PIN
+                    console.log("Small Emit");
+                    socket.emit("digipogTransaction", purchasePack, pin); // Emit the event with the purchasePack and valid PIN
                 }
                 break;
             // Medium Purchase---------------------------------------------------------------------------------------------------------------------
@@ -58,7 +60,8 @@ purchaseButtons.forEach(button => {
                 pin = retrievePin(); // Call the function to retrieve the PIN
                 pin = processPin(pin); // Process the PIN and check for validity
                 if (pin !== null) {
-                    socket.emit("transferDigipogs", purchasePack, pin); // Emit the event with the purchasePack and valid PIN
+                    console.log("Medium Emit");
+                    socket.emit("digipogTransaction", purchasePack, pin); // Emit the event with the purchasePack and valid PIN
                 }
                 break;
             // Large Purchase----------------------------------------------------------------------------------------------------------------------
@@ -67,7 +70,8 @@ purchaseButtons.forEach(button => {
                 pin = retrievePin(); // Call the function to retrieve the PIN
                 pin = processPin(pin); // Process the PIN and check for validity
                 if (pin !== null) {
-                    socket.emit("transferDigipogs", purchasePack, pin); // Emit the event with the purchasePack and valid PIN
+                    console.log("Large Emit");
+                    socket.emit("digipogTransaction", purchasePack, pin); // Emit the event with the purchasePack and valid PIN
                 }
                 break;
             // Mega Purchase-----------------------------------------------------------------------------------------------------------------------
@@ -76,7 +80,8 @@ purchaseButtons.forEach(button => {
                 pin = retrievePin(); // Call the function to retrieve the PIN
                 pin = processPin(pin); // Process the PIN and check for validity
                 if (pin !== null) {
-                    socket.emit("transferDigipogs", purchasePack, pin); // Emit the event with the purchasePack and valid PIN
+                    console.log("Mega Emit");
+                    socket.emit("digipogTransaction", purchasePack, pin); // Emit the event with the purchasePack and valid PIN
                 }
                 break;
             default:
@@ -97,7 +102,6 @@ function retrievePin() {
         console.log("No PIN entered.");
         return "invalid"; // Return an invalid value to indicate empty input
     }
-    console.log(`User entered PIN: ${pin}`); // Log the entered PIN for debugging
     pin = Number(pin); // Convert the input to a number
     return Number.isInteger(pin) ? pin : "invalid"; // Return the PIN if it's a valid integer, otherwise return "invalid"
 }
