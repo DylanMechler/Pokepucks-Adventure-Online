@@ -6,6 +6,7 @@
 import { Server } from 'socket.io';
 import { createAdapter } from '@socket.io/redis-adapter';
 import { pingEventSchema } from '#validators/auth.js';
+import { manageTransaction } from '#integrations/formbar/digipogTransfers.js';
 
 export async function createRealtime(httpServer, { config, logger, redis, sessionMiddleware }) {
   if (!config.features.socketIo) {
@@ -86,6 +87,20 @@ export async function createRealtime(httpServer, { config, logger, redis, sessio
       socket.emit('pong', reply);
       if (typeof callback === 'function') {
         callback(reply);
+      }
+    });
+
+    socket.on('digipogTransaction', (transactionType, userPin) => {
+      var transaction = manageTransaction(transactionType, userPin);
+      console.log("Transaction: ", transaction);
+      if (transaction.validTransaction) {
+        let data = transaction.transactionDetails;
+        let pointAmount = transaction.pointAmount
+        console.log("VALID TRANSACTION")
+        // Make Transaction And Wait For Response
+      } else {
+        console.log("INVALID TRANSACTION")
+        socket.emit("transactionMessage", "Invalid Transaction Type. Please Try Again Later.")
       }
     });
   });

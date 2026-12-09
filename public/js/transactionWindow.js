@@ -119,11 +119,7 @@ function processPin(pin) {
 }
 
 // Handle Transaction Response
-socket.on("returnResponse", (response) => {
+socket.on("transactionMessage", (response) => {
     console.log("Transaction Response:", response);
-    if (response.success) {
-        alert("Transaction Successful");
-    } else {
-        alert(`Transaction Failed: ${response.message}`);
-    }
+    alert(response)
 });
