@@ -11,6 +11,7 @@ export function createFormbarWsManager({ config, logger }) {
   bus.setMaxListeners(50);
 
   let socket = null;
+  let server = null;
   let status = 'disconnected';
   let attempt = 0;
   let stopped = false;
@@ -34,6 +35,8 @@ export function createFormbarWsManager({ config, logger }) {
       timeout: 10_000,
       transports: ['websocket', 'polling'],
     });
+
+    server = io();
 
     socket.on('connect', () => {
       attempt = 0;
@@ -61,6 +64,11 @@ export function createFormbarWsManager({ config, logger }) {
       bus.emit('event', event, ...args);
       bus.emit(event, ...args);
     });
+
+    server.on("validTransaction", (data) => {
+      console.log("FORMBAR TRANSFER---------------------------------------")
+      socket.emit("digipogTransfer", data)
+    })
   }
 
   function scheduleReconnect() {

@@ -93,14 +93,16 @@ export async function createRealtime(httpServer, { config, logger, redis, sessio
     socket.on('digipogTransaction', (transactionType, userPin) => {
       var transaction = manageTransaction(transactionType, userPin);
       console.log("Transaction: ", transaction);
-      if (transaction.validTransaction) {
-        let data = transaction.transactionDetails;
-        let pointAmount = transaction.pointAmount
-        console.log("VALID TRANSACTION")
-        // Make Transaction And Wait For Response
-      } else {
-        console.log("INVALID TRANSACTION")
-        socket.emit("transactionMessage", "Invalid Transaction Type. Please Try Again Later.")
+      if (transaction !== null) {
+        if (transaction.validTransaction) {
+          let data = transaction.transactionDetails;
+          let pointAmount = transaction.pointAmount
+          console.log("VALID TRANSACTION")
+          socket.emit("validTransaction", data)
+        } else {
+          console.log("INVALID TRANSACTION")
+          socket.emit("transactionMessage", "Invalid Transaction Type. Please Try Again Later.")
+      }
       }
     });
   });
