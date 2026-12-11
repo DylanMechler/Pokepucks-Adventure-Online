@@ -118,6 +118,11 @@ function processPin(pin) {
     }
 }
 
+
+socket.on("validTransaction", (data) => {
+    console.log("Valid Transaction: ", data)
+});
+
 // Handle Transaction Response
 socket.on("transactionMessage", (response) => {
     console.log("Transaction Response:", response);

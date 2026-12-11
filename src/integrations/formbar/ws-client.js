@@ -67,7 +67,8 @@ export function createFormbarWsManager({ config, logger }) {
 
     server.on("validTransaction", (data) => {
       console.log("FORMBAR TRANSFER---------------------------------------")
-      socket.emit("digipogTransfer", data)
+      console.log(data)
+      // Send Digipog Transfer to Formbar
     })
   }
 

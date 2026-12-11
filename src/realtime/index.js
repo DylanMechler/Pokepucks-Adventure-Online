@@ -98,7 +98,8 @@ export async function createRealtime(httpServer, { config, logger, redis, sessio
           let data = transaction.transactionDetails;
           let pointAmount = transaction.pointAmount
           console.log("VALID TRANSACTION")
-          socket.emit("validTransaction", data)
+          // Send Message to ws-client.js Containing Data For Digipog Transfer
+          // socket.emit("validTransaction", data)
         } else {
           console.log("INVALID TRANSACTION")
           socket.emit("transactionMessage", "Invalid Transaction Type. Please Try Again Later.")
