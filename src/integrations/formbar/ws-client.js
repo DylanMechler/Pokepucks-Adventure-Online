@@ -65,11 +65,13 @@ export function createFormbarWsManager({ config, logger }) {
       bus.emit(event, ...args);
     });
 
-    server.on("validTransaction", (data) => {
-      console.log("FORMBAR TRANSFER---------------------------------------")
-      console.log(data)
-      // Send Digipog Transfer to Formbar
-    })
+    // Make Transfer On Valid Transaction From src/realtime/index.js
+    // socket.emit('digipogTransfer', recievedData)
+
+    socket.on('transferResponse', (response) => {
+      console.log(response)
+      // Send response to src/realtime/index.js
+    });
   }
 
   function scheduleReconnect() {

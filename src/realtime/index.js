@@ -90,16 +90,18 @@ export async function createRealtime(httpServer, { config, logger, redis, sessio
       }
     });
 
+    let pointAmount;
+
     socket.on('digipogTransaction', (transactionType, userPin) => {
       var transaction = manageTransaction(transactionType, userPin);
       console.log("Transaction: ", transaction);
       if (transaction !== null) {
         if (transaction.validTransaction) {
           let data = transaction.transactionDetails;
-          let pointAmount = transaction.pointAmount
+          pointAmount = transaction.pointAmount
           console.log("VALID TRANSACTION")
-          // Send Message to ws-client.js Containing Data For Digipog Transfer
-          // socket.emit("validTransaction", data)
+          // Send Message to src/integrations/formbar/ws-client.js Containing Data For Digipog Transfer
+          // Upon recieveing response from transfer, add points to user's account (only if response.success is true)
         } else {
           console.log("INVALID TRANSACTION")
           socket.emit("transactionMessage", "Invalid Transaction Type. Please Try Again Later.")

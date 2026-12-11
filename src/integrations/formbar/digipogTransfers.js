@@ -1,5 +1,7 @@
 var FORMBAR_POOL_ID = process.env.FORMBAR_POOL_ID
+var FORMBAR_CLIENT_ID = process.env.FORMBAR_CLIENT_ID // Remove when adding function to get accurate user
 FORMBAR_POOL_ID = parseInt(FORMBAR_POOL_ID)
+FORMBAR_CLIENT_ID = parseInt(FORMBAR_CLIENT_ID) // Remove when adding function to get accurate user
 
 export function manageTransaction(transactionType, userPin) {
     var pointAmount;
@@ -9,7 +11,7 @@ export function manageTransaction(transactionType, userPin) {
             case "mini":
                 console.log("Mini");
                 transactionDetails = {
-                    from: { id: "userID", type: "user" },
+                    from: { id: FORMBAR_CLIENT_ID , type: "user" }, // replace id with actual user id
                     to: { id: FORMBAR_POOL_ID, type: "pool" },
                     amount: 5,
                     reason: "Mini Point Pack Purchase",
@@ -21,7 +23,7 @@ export function manageTransaction(transactionType, userPin) {
             case "small":
                 console.log("Small");
                 transactionDetails = {
-                    from: { id: "userID", type: "user" },
+                    from: { id: FORMBAR_CLIENT_ID , type: "user" }, // replace id with actual user id
                     to: { id: FORMBAR_POOL_ID, type: "pool" },
                     amount: 10,
                     reason: "Small Point Pack Purchase",
@@ -33,7 +35,7 @@ export function manageTransaction(transactionType, userPin) {
             case "medium":
                 console.log("Medium");
                 transactionDetails = {
-                    from: { id: "userID", type: "user" },
+                    from: { id: FORMBAR_CLIENT_ID , type: "user" }, // replace id with actual user id
                     to: { id: FORMBAR_POOL_ID, type: "pool" },
                     amount: 20,
                     reason: "Medium Point Pack Purchase",
@@ -45,7 +47,7 @@ export function manageTransaction(transactionType, userPin) {
             case "large":
                 console.log("Large");
                 transactionDetails = {
-                    from: { id: "userID", type: "user" },
+                    from: { id: FORMBAR_CLIENT_ID , type: "user" }, // replace id with actual user id
                     to: { id: FORMBAR_POOL_ID, type: "pool" },
                     amount: 100,
                     reason: "Large Point Pack Purchase",
@@ -57,7 +59,7 @@ export function manageTransaction(transactionType, userPin) {
             case "mega":
                 console.log("Mega");
                 transactionDetails = {
-                    from: { id: "userID", type: "user" },
+                    from: { id: FORMBAR_CLIENT_ID , type: "user" }, // replace id with actual user id
                     to: { id: FORMBAR_POOL_ID, type: "pool" },
                     amount: 200,
                     reason: "Mega Point Pack Purchase",
