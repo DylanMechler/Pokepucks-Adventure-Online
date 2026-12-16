@@ -59,12 +59,17 @@ if (slammerSection) {
 }
 
 // Banner Purchases
-const bannerPurchaseButton = document.getElementById("banner-purchase-button");
+const bannerPurchaseModalButton = document.getElementById("banner-purchase-button");
 const bannerPurchaseModal = document.getElementById("banner-purchase-modal");
 const closePurchaseModal = document.getElementById("close-banner-purchase");
 const bannerPurchaseContent = document.getElementById("banner-purchase-content");
 
-bannerPurchaseButton.onclick = function() {
+// Purchase Buttons
+const bannerPurchaseButton1 = document.getElementById("banner1");
+const bannerPurchaseButton2 = document.getElementById("banner2");
+const bannerPurchaseButton3 = document.getElementById("banner3");
+
+bannerPurchaseModalButton.onclick = function() {
   bannerPurchaseModal.style.display = "block";
   bannerPurchaseModal.style.zIndex = "1000"; // Ensure the modal is on top
 };
@@ -81,3 +86,15 @@ window.onclick = function(event) {
         bannerPurchaseModal.style.zIndex = "1"; // Reset z-index when closing
     }
 };
+
+bannerPurchaseButton1.onclick = function() {
+  console.log("Purchase Banner 1")
+}
+
+bannerPurchaseButton2.onclick = function() {
+  console.log("Purchase Banner 2")
+}
+
+bannerPurchaseButton3.onclick = function() {
+  console.log("Purchase Banner 3")
+}
