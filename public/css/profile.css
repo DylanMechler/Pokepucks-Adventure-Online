@@ -275,6 +275,31 @@
     text-decoration: none;
     cursor: pointer;
 }
+.available-banners {
+    display: flex;
+    flex-direction: row;
+    gap: 5rem;
+    margin-top: 1.5rem;
+}
+.purchasable-banner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 1px solid #000000;
+    border-radius: 5px;
+    background: #858585;
+    height: 80%;
+    width: 15%;
+}
+.purchasable-banner-display {
+    text-align: center;
+    width: 100%;
+    padding: 5px;
+}
+.purchase-banner-button {
+    width: 100%;
+    padding: 10px;
+}
 .right-cont {
     display: flex;
     flex-direction: column;

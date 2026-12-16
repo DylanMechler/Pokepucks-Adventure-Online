@@ -65,7 +65,6 @@ const closePurchaseModal = document.getElementById("close-banner-purchase");
 const bannerPurchaseContent = document.getElementById("banner-purchase-content");
 
 bannerPurchaseButton.onclick = function() {
-  console.log("CLICK")
   bannerPurchaseModal.style.display = "block";
   bannerPurchaseModal.style.zIndex = "1000"; // Ensure the modal is on top
 };
@@ -74,11 +73,11 @@ bannerPurchaseButton.onclick = function() {
 closePurchaseModal.onclick = function() {
     bannerPurchaseModal.style.display = "none";
     bannerPurchaseModal.style.zIndex = "1"; // Reset z-index when closing
-}
+};
 
 window.onclick = function(event) {
     if (event.target == bannerPurchaseModal) {
         bannerPurchaseModal.style.display = "none";
         bannerPurchaseModal.style.zIndex = "1"; // Reset z-index when closing
     }
-}
+};
