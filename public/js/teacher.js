@@ -5,3 +5,8 @@ document.querySelectorAll('.add-slammer-toggle').forEach((button) => {
     button.setAttribute('aria-expanded', String(!menu.hidden));
     });
 });
+
+// Add Pokebucks
+const addPokebucksBtn = document.getElementById("add-pokebucks-btn");
+
+// Ask for amount to add, then confirm and add
