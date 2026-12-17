@@ -15,6 +15,7 @@ export function createLocalAuthService({
   config,
   db,
   users,
+  playerData,
   identities,
   credentials,
   rbacRepository,
@@ -54,6 +55,16 @@ export function createLocalAuthService({
             primary_email: email.toLowerCase(),
             email_verified_at: config.features.localAuthEmailFlow === 'required' ? null : clock.now(),
             status: 'active',
+          },
+          trx,
+        );
+        console.log("LOCAL PLAYER DATA")
+        await playerData.create(
+          {
+            user_id: userId,
+            slammers: "",
+            badges: "",
+            pokebucks: 0
           },
           trx,
         );

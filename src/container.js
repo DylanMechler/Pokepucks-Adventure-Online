@@ -14,7 +14,7 @@ import {
   createTokenRepository,
   createRbacRepository,
   createAuditRepository,
-  createSlammerRepository,
+  createPlayerDataRepository,
 } from '#repositories/index.js';
 import { createRbac } from '#authorization/rbac.js';
 import { createTokenService } from '#auth/tokens.js';
@@ -37,7 +37,7 @@ export async function createContainer({ config, logger }) {
   }
 
   const users = createUserRepository(db);
-  const slammers = createSlammerRepository(db);
+  const playerData = createPlayerDataRepository(db);
   const identities = createIdentityRepository(db);
   const credentials = createLocalCredentialRepository(db);
   const challenges = createChallengeRepository(db);
@@ -52,6 +52,7 @@ export async function createContainer({ config, logger }) {
   const userService = createUserService({
     db,
     users,
+    playerData,
     identities,
     credentials,
     rbacRepository,
@@ -65,6 +66,7 @@ export async function createContainer({ config, logger }) {
         config,
         db,
         users,
+        playerData,
         identities,
         credentials,
         rbacRepository,
@@ -119,7 +121,7 @@ export async function createContainer({ config, logger }) {
     formbarWsExampleUnsubscribe,
     entraProvider,
     slammerSprites,
-    slammers,
+    playerData,
     io: null,
     jobs: null,
     ready: { value: false },

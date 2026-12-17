@@ -141,11 +141,12 @@ export function createAuditRepository(db) {
   };
 }
 
-export function createSlammerRepository(db) {
+export function createPlayerDataRepository(db) {
+  console.log("PLAYER DATA REPOSITORY CREATED");
   const knex = db.knex;
   return {
-    async insertSlammer(userId, slammerName, trx = knex) {
-      await trx('slammers').insert({ user_id: userId, slammer_name: slammerName }).onConflict(['user_id', 'slammer_name']).ignore();
+    async create(newData, trx = knex) {
+      await trx('player_data').insert(newData).onConflict(['user_id']).ignore();
     }
   };
 }

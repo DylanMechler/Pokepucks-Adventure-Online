@@ -9,6 +9,7 @@ import { hashIp } from '#utils/net.js';
 export function createUserService({
   db,
   users,
+  playerData,
   identities,
   credentials,
   rbacRepository,
@@ -78,8 +79,17 @@ export function createUserService({
         email_verified_at: email ? new Date() : null,
         status: 'active',
       };
+      const newData = {
+        user_id: userId,
+        slammers: "",
+        badges: "",
+        pokebucks: 0
+      }
       const user = await db.transaction(async (trx) => {
         await users.create(created, trx);
+        console.log("FORMBAR PLAYER DATA");
+        await playerData.create(newData, trx);
+        console.log("ENTRY SUCCESSFUL")
         await identities.create(
           {
             id: randomUUID(),
